@@ -9,8 +9,11 @@ TOTAL = FPS * SEG * COUNT
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.object.delete(use_global=False)
 scene = bpy.context.scene
-scene.render.engine = "BLENDER_EEVEE_NEXT"
-scene.eevee.taa_render_samples = 16
+# Ubuntu depolarindaki Blender surumleri arasinda uyumluluk sagla.
+engines = {item.identifier for item in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items}
+scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engines else "BLENDER_EEVEE"
+if hasattr(scene, "eevee") and hasattr(scene.eevee, "taa_render_samples"):
+    scene.eevee.taa_render_samples = 16
 scene.render.resolution_x, scene.render.resolution_y = W, H
 scene.render.resolution_percentage = 100
 scene.render.fps = FPS
@@ -109,7 +112,7 @@ for i,title in enumerate(titles):
 bpy.ops.object.empty_add(location=(0,0,2.5)); target=bpy.context.object
 bpy.ops.object.camera_add(location=(0,-22,10)); cam=bpy.context.object; scene.camera=cam
 track=cam.constraints.new(type="TRACK_TO"); track.target=target
-track.track_axis="TRACK_NEGATIVE_Z"; track.up_axis="UP_Y"
+track.track_axis="TRACK_NEGATIVE_Z"; track.up_axis="UP_Z"
 for i,x in enumerate(centers):
     f1=i*FPS*SEG+1; f2=(i+1)*FPS*SEG
     target.location=(x,0,2.5); target.keyframe_insert(data_path="location",frame=f1)
