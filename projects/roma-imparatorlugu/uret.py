@@ -43,7 +43,7 @@ def main():
         run(["edge-tts", "--voice", "tr-TR-AhmetNeural", "--text", paragraph, "--write-media", str(mp3)])
         audio_files.append(mp3)
     concat = temp / "audio.txt"
-    concat.write_text("".join("file '" + p.as_posix() + "'\\n" for p in audio_files), encoding="utf-8")
+    concat.write_text("".join("file '" + p.as_posix() + "'\n" for p in audio_files), encoding="utf-8")
     voice = temp / "voice.mp3"
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat), "-c", "copy", str(voice)])
     subtitles = []
@@ -53,10 +53,10 @@ def main():
             "ffprobe", "-v", "error", "-show_entries", "format=duration",
             "-of", "default=noprint_wrappers=1:nokey=1", str(audio_files[i-1])
         ], text=True).strip())
-        subtitles.append(f"{i}\\n{stamp(cursor)} --> {stamp(cursor + duration)}\\n{paragraph}\\n")
+        subtitles.append(f"{i}\n{stamp(cursor)} --> {stamp(cursor + duration)}\n{paragraph}\n")
         cursor += duration
     srt = OUT / "roma-imparatorlugu.srt"
-    srt.write_text("\\n".join(subtitles), encoding="utf-8")
+    srt.write_text("\n".join(subtitles), encoding="utf-8")
     scene_script = ROOT / "projects/roma-imparatorlugu/blender_sahneleri.py"
     run([blender, "-b", "--python", str(scene_script), "--", quality])
     visual = ROOT / "visual.mp4"
