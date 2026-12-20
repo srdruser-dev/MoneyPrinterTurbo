@@ -31,7 +31,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install edge-tts
       - name: Video üret
-        run: python projects/roma-imparatorlugu/uret.py --quality "${{ inputs.quality }}"
+        run: python projects/roma-imparatorlugu/uret.py --quality "${{ github.event.inputs.quality || '720p' }}"
       - name: MP4 dosyasını yükle
         uses: actions/upload-artifact@v4
         with:
