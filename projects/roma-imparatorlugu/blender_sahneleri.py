@@ -20,7 +20,7 @@ scene.render.fps = FPS
 scene.frame_start, scene.frame_end = 1, TOTAL
 scene.world.color = (0.012, 0.02, 0.04)
 scene.view_settings.view_transform = "Standard"
-scene.view_settings.look = "Medium High Contrast"
+scene.view_settings.look = "AgX - Medium High Contrast"
 
 def material(name, color, metallic=0):
     m = bpy.data.materials.new(name)
