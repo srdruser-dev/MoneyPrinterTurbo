@@ -1,0 +1,36 @@
+name: Roma Tarihi 3D Video
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: Render quality
+        required: true
+        default: "720p"
+        type: choice
+        options:
+          - "480p"
+          - "720p"
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+      - name: Blender ve FFmpeg kur
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg fonts-dejavu-core
+          python -m pip install --upgrade pip
+          python -m pip install edge-tts
+      - name: Video üret
+        run: python projects/roma-imparatorlugu/uret.py --quality "${{ inputs.quality }}"
+      - name: MP4 dosyasını yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: roma-imparatorlugu-turkce-3d-video
+          path: output/roma-imparatorlugu.mp4
+          if-no-files-found: error
+          retention-days: 14
